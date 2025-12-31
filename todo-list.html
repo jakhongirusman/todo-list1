@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-do-list</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background-color: #638ed4;
+      }
+      #todoForm {
+        margin-top: 50px;
+        margin-bottom: 20px;
+        width: 300px;
+        background-color: white;
+      }
+      #taskInput {
+        padding: 10px;
+        width: 200px;
+        margin-right: 10px;
+        border: 1px solid blue;
+        border-radius: 5px;
+      }
+      button {
+        width: 60px;
+        padding: 10px;
+        border: none;
+        background-color: blue;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      ul {
+        margin-top: 15px;
+        padding: 0;
+      }
+      li {
+        margin: 10px 0;
+        padding: 10px;
+        background-color: lightblue;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      button {
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="todoForm">
+      <input type="text" id="taskInput" placeholder="add new task" />
+      <button type="submit">Add</button>
+      <ul id="taskList"></ul>
+    </form>
+    <script>
+      let form = document.getElementById("todoForm");
+      let taskInput = document.getElementById("taskInput");
+      let taskList = document.getElementById("taskList");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        let taskText = taskInput.value.trim();
+        if (taskText === "") return;
+        let li = document.createElement("li");
+        li.textContent = taskText;
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => {
+          li.remove();
+        });
+        li.appendChild(deleteBtn);
+
+        taskList.appendChild(li);
+      });
+      taskInput.value = "";
+    </script>
+  </body>
+</html>
